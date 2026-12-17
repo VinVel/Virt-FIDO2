@@ -109,19 +109,16 @@ def list_credentials() -> None:
     Console().print(table)
 
 
-@app.command()
 def install() -> None:
     """Install the system Polkit policy and udev rule."""
     install_system_files()
 
 
-@app.command()
 def uninstall() -> None:
     """Remove the system Polkit policy and udev rule."""
     uninstall_system_files()
 
 
-@app.command()
 def enable() -> None:
     """Create, enable, and start the user service."""
     invoked = Path(sys.argv[0])
@@ -137,6 +134,17 @@ def enable() -> None:
         raise typer.Exit(code=2)
     install_user_unit(str(Path(command).absolute()))
     manage_user_unit("enable")
+
+
+def register_setup_commands(cli: typer.Typer, *, rpm_managed: bool) -> None:
+    """Expose setup commands only for installations without RPM-owned files."""
+    if not rpm_managed:
+        cli.command()(install)
+        cli.command()(uninstall)
+        cli.command()(enable)
+
+
+register_setup_commands(app, rpm_managed=os.environ.get("VIRT_FIDO2_RPM") == "1")
 
 
 @app.command()

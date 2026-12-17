@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+"""Launch the RPM's bundled libraries with Fedora's system Python."""
+
+import os
+import sys
+
+sys.path.insert(0, "@VENDOR_DIR@")
+os.environ["VIRT_FIDO2_RPM"] = "1"
+
+from main import main
+
+main()

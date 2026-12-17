@@ -1,0 +1,16 @@
+[Unit]
+Description=Virt-FIDO2 TPM-backed authenticator
+ConditionPathExists=/dev/tpmrm0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/virt-fido2 run
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateUsers=false
+PrivatePIDs=false
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=default.target

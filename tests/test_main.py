@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import typer
 from typer.testing import CliRunner
 
 import main
@@ -18,6 +19,19 @@ from src.storage import Credential, CredentialStore
 class MainTest(unittest.TestCase):
     def setUp(self) -> None:
         self.runner = CliRunner()
+
+    def test_rpm_managed_installation_hides_setup_commands(self):
+        packaged = typer.Typer(no_args_is_help=True)
+        main.register_setup_commands(packaged, rpm_managed=True)
+        source = typer.Typer(no_args_is_help=True)
+        main.register_setup_commands(source, rpm_managed=False)
+        for callback in (main.install, main.uninstall, main.enable):
+            self.assertNotIn(
+                callback, {item.callback for item in packaged.registered_commands}
+            )
+            self.assertIn(
+                callback, {item.callback for item in source.registered_commands}
+            )
 
     def test_help_lists_commands_but_not_install_user(self):
         result = self.runner.invoke(main.app, ["--help"])

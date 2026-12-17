@@ -28,6 +28,24 @@ you already have a Polkit authentication agent installed.
 
 # Installation
 
+## Fedora RPM
+
+Install the prebuilt package from Github releases or build the package from source:
+
+```sh
+git clone https://github.com/VinVel/Virt-FIDO2.git && cd Virt-FIDO2
+python3 packaging/make-source.py
+fedpkg --release f45 mockbuild --enable-network
+```
+
+The RPM installs the Polkit policy in `/usr/share/polkit-1/actions`, the udev
+rule in `/usr/lib/udev/rules.d`, and the user service in
+`/usr/lib/systemd/user`. Its user preset enables the service for user sessions.
+The RPM omits the commands `install`, `uninstall`, and `enable` because the RPM
+owns those setup files.
+
+## Python package
+
 ```bash
 uv tool install virt-fido2
 virt-fido2 install

@@ -6,5 +6,13 @@ dist/
 wheels/
 *.egg-info
 
+# Packaging files
+*.tar.gz
+*.src.rpm
+*.log
+results_*
+*-build
+x86_64
+
 # Virtual environments
 .venv
