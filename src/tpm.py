@@ -164,7 +164,7 @@ class TPMKeys:
         return credential_id, cose_key
 
     def sign(self, credential_id: bytes, rp_hash: bytes, digest: bytes) -> bytes:
-        # Sign a SHA-256 digest; Load verifies the RP binding and this TPM.
+        """Sign a SHA-256 digest; Load verifies the RP binding and this TPM."""
         if len(rp_hash) != 32 or len(digest) != 32:
             raise ValueError("expected SHA-256 digests")
         seed, private, public = _Helpers.parts(credential_id)
@@ -191,7 +191,7 @@ class TPMKeys:
             ) from exc
 
     def matches(self, credential_id: bytes, rp_hash: bytes) -> bool:
-        # Check a key handle without creating an externally visible signature.
+        """Check a key handle without creating an externally visible signature."""
         try:
             self.sign(credential_id, rp_hash, b"\0" * 32)
             return True

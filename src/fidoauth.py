@@ -65,7 +65,7 @@ class Authenticator:
         self._next_channel: int | None = None
 
     def handle(self, request: bytes, channel: int | None = None) -> bytes:
-        # Return a CTAP2 status byte followed by a CBOR response, if any.
+        """Return a CTAP2 status byte followed by a CBOR response, if any."""
         if not request:
             return bytes([ERR.INVALID_LENGTH])
         command, payload = request[0], request[1:]

@@ -1,4 +1,4 @@
-# Check privileged command construction without invoking sudo.
+"""Check privileged command construction without invoking sudo."""
 
 from __future__ import annotations
 

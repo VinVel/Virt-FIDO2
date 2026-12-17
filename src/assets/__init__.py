@@ -1,1 +1,1 @@
-# System integration files shipped with Virt-FIDO2.
+"""System integration files shipped with Virt-FIDO2."""

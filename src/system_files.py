@@ -1,4 +1,4 @@
-# Install the bundled Polkit policy and udev rule into system directories.
+"""Install the bundled Polkit policy and udev rule into system directories."""
 
 from __future__ import annotations
 
