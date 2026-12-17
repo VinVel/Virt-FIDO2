@@ -47,10 +47,15 @@ owns those setup files.
 ## Python package
 
 ```bash
-uv tool install virt-fido2
+uv tool install --python /usr/bin/python3 virt-fido2
 virt-fido2 install
 virt-fido2 enable
 ```
+
+This uses the distribution's Python interpreter and does not download one.
+The system interpreter must be Python 3.12 or newer. The wheel contains the
+application and the vendored `hidtools` module; `uv` installs its other Python
+dependencies into the tool environment.
 
 `virt-fido2 install` copies the bundled Polkit policy and udev rule into
 system directories and reloads udev. 
